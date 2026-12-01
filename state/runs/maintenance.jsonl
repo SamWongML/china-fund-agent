@@ -1,1 +1,2 @@
 {"ts": "2026-11-01T17:25:34+08:00", "job": "maintenance", "ok": true, "calendar_horizon_days": 60, "data_size": "43M\tdata"}
+{"ts": "2026-12-02T03:35:24+08:00", "job": "maintenance", "ok": false, "calendar_horizon_days": 29, "data_size": "100M\tdata"}
