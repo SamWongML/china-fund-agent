@@ -4,7 +4,7 @@ Target: 12%/yr (≈0.95%/month). Benchmark: sh000300. Entry = first price after 
 
 | decisions | closed | hit_rate_pct | avg_excess_pct | brier | brier_p_up | rules_closed | rules_hit_rate_pct | rules_avg_excess_pct | annual_target_pct | portfolio_1m_pct | benchmark |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 48 | 46 | 32.6 | -4.13 | 0.22 | 0.22 | 8 | 62.5 | 0.91 | 12.0 |  | sh000300 |
+| 48 | 46 | 32.6 | -4.13 | 0.22 | 0.22 | 12 | 41.7 | -0.67 | 12.0 |  | sh000300 |
 
 ## By action (closed)
 
