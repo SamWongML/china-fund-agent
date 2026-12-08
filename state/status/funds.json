@@ -1,6 +1,6 @@
 {
-  "target_date": "2026-12-07",
-  "ok": true,
+  "target_date": "2026-12-08",
+  "ok": false,
   "detail": {
     "etf": {
       "ok": true,
@@ -15,15 +15,17 @@
       "problems": []
     },
     "open": {
-      "ok": true,
+      "ok": false,
       "source": "eastmoney",
       "rows": 25567,
-      "problems": []
+      "problems": [
+        "nav mostly missing"
+      ]
     },
     "open_rank": {
       "ok": true,
       "source": "eastmoney",
-      "rows": 20869,
+      "rows": 20868,
       "problems": []
     },
     "exchange_rank": {
@@ -34,5 +36,5 @@
     }
   },
   "last_ok_date": "2026-12-07",
-  "updated": "2026-12-08T12:26:20+08:00"
+  "updated": "2026-12-08T16:40:49+08:00"
 }
