@@ -14,8 +14,9 @@ import datetime as dt
 import pandas as pd
 
 from . import adjust
-from .common import (HISTORY, LATEST, RAW, REF, first_ok, last_trading_day, load_holdings, log, log_run,
-                     md_table, now_hkt, retry, today_hkt, update_status, watch_codes, write_json, sha256_file, DATA)
+from .common import (HISTORY, LATEST, RAW, REF, calendar_horizon_days, first_ok, last_trading_day, load_holdings,
+                     log, log_run, md_table, now_hkt, refresh_calendar, retry, today_hkt, update_status, watch_codes,
+                     write_json, sha256_file, DATA)
 
 MIN_ROWS = {"etf": 600, "lof": 150, "open": 6000, "open_rank": 5000, "exchange_rank": 600}
 INDEXES = {"sh000300": "CSI 300", "sh000905": "CSI 500", "sz399006": "ChiNext", "sh000922": "CSI Dividend"}
@@ -134,7 +135,7 @@ def validate(dataset: str, df: pd.DataFrame) -> list[str]:
     if dup:
         problems.append(f"{dup} duplicate codes")
     price_col = "close" if "close" in df else "nav"
-    if price_col in df and df[price_col].notna().mean() < 0.5:
+    if price_col in df and df[price_col].notna().mean() < 0.8:
         problems.append(f"{price_col} mostly missing")
     return problems
 
@@ -180,12 +181,12 @@ def collect_snapshots(target: dt.date, force: bool) -> dict:
         if "data_date" in df and df["data_date"].notna().any():
             dd = df["data_date"].mode().iloc[0]
             stale = dd != target.isoformat()
-        if "nav_date" in df and dataset == "open":
-            stale = df["nav_date"].iloc[0] != target.isoformat()
+        if "nav_date" in df and df["nav_date"].notna().any():
+            stale = df["nav_date"].mode().iloc[0] != target.isoformat()
         if stale:
             problems.append("data not yet updated for target date")
-        if problems and dataset in {"open", "etf"} and stale:
-            # Don't write a stale snapshot under today's date; the morning retry will pick it up.
+        if problems:
+            # Never persist an invalid or stale snapshot; let the next run retry it.
             results[dataset] = {"ok": False, "source": source, "problems": problems}
             continue
         df["source"] = source
@@ -356,8 +357,14 @@ def main() -> int:
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
     now = now_hkt()
-    # Before 16:00 HKT today's session isn't settled: the morning catch-up targets the previous trading day.
-    ref = now.date() if now.hour >= 16 else now.date() - dt.timedelta(days=1)
+    if not args.date:
+        try:
+            if calendar_horizon_days() < 30:
+                refresh_calendar()
+        except Exception as e:
+            log.warning("calendar refresh failed: %s", e)
+    # Open-end NAVs and daily ranks settle 16:00-23:00 HKT; before 23:00 target the previous trading day.
+    ref = now.date() if now.hour >= 23 else now.date() - dt.timedelta(days=1)
     target = args.date or last_trading_day(ref)
     log.info("target trading day %s", target)
     res = {"snapshots": collect_snapshots(target, args.force), "reference": refresh_reference(target),

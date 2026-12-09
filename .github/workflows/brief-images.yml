@@ -24,7 +24,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -q -r requirements.txt playwright==1.64.0
+      - run: pip install -q --prefer-binary -r requirements.txt playwright==1.64.0
       - run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null && python -m playwright install --with-deps chromium
       - run: git pull -q --rebase origin main   # pick up briefs pushed while this job queued
       - run: python -m cfa.brief_images ${{ inputs.all && '--all' || '' }}

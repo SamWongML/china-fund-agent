@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from cfa import check_digest, collect_news, guard, journal, scorecard, weekly_build
+from cfa import check_digest, collect_funds, collect_news, guard, journal, scorecard, weekly_build
 from cfa import common
 
 
@@ -125,3 +125,99 @@ def test_screen_and_facts(root):
     write_hist(root, codes[1], "2025-06-02", list(np.linspace(1, 1.5, 300)))
     f = weekly_build.facts(codes[1], "etf", weekly_build.latest_snapshot("etf", asof, 6))
     assert f["r_1w"] > 0 and f["above_ma20"] and f["premium_pct"] == 0.1
+
+
+def test_collect_snapshots_never_writes_invalid_or_stale(root, monkeypatch):
+    target = dt.date(2026, 12, 8)
+    n_open, n_rank, n_ex = 7000, 6000, 700
+    early_open = pd.DataFrame({
+        "code": [f"{i:06d}" for i in range(n_open)],
+        "name": ["Fund"] * n_open,
+        "nav": [float("nan")] * n_open,
+        "nav_date": ["2026-12-08"] * n_open,
+    })
+    partial_open = early_open.assign(nav=[1.0 if i < int(n_open * 0.68) else float("nan") for i in range(n_open)])
+    settled_open = early_open.assign(nav=[1.0 if i < int(n_open * 0.92) else float("nan") for i in range(n_open)])
+    stale_rank = pd.DataFrame({
+        "code": [f"{i:06d}" for i in range(n_rank)],
+        "name": ["Fund"] * n_rank,
+        "nav": [1.0] * n_rank,
+        "nav_date": ["2026-12-07"] * n_rank,
+    })
+    stale_ex = pd.DataFrame({
+        "code": [f"{i:06d}" for i in range(n_ex)],
+        "name": ["ETF"] * n_ex,
+        "nav": [1.0] * n_ex,
+        "nav_date": ["2026-12-07"] * n_ex,
+    })
+
+    # Run 1 (delayed cron at 16:38 HKT): 0% NAV with today's nav_date + stale ranks must NOT be saved
+    monkeypatch.setattr(collect_funds, "DATASETS", {
+        "open": [("eastmoney", lambda: early_open)],
+        "open_rank": [("eastmoney", lambda: stale_rank)],
+        "exchange_rank": [("eastmoney", lambda: stale_ex)],
+    })
+    res1 = collect_funds.collect_snapshots(target, force=False)
+    for ds in ("open", "open_rank", "exchange_rank"):
+        assert res1[ds]["ok"] is False
+        assert not collect_funds.snapshot_path(ds, target).exists()
+
+    # Run 2 (20:19 HKT): 68% populated open NAV is still below the 80% floor and must NOT be saved
+    monkeypatch.setattr(collect_funds, "DATASETS", {"open": [("eastmoney", lambda: partial_open)]})
+    res2 = collect_funds.collect_snapshots(target, force=False)
+    assert res2["open"]["ok"] is False
+    assert "nav mostly missing" in res2["open"]["problems"]
+    assert not collect_funds.snapshot_path("open", target).exists()
+
+    # Run 3 (settled catch-up): retries cleanly instead of skipping a poisoned file
+    monkeypatch.setattr(collect_funds, "DATASETS", {
+        "open": [("eastmoney", lambda: settled_open)],
+        "open_rank": [("eastmoney", lambda: stale_rank.assign(nav_date="2026-12-08"))],
+        "exchange_rank": [("eastmoney", lambda: stale_ex.assign(nav_date="2026-12-08"))],
+    })
+    res3 = collect_funds.collect_snapshots(target, force=False)
+    for ds in ("open", "open_rank", "exchange_rank"):
+        assert res3[ds]["ok"] is True and "skipped" not in res3[ds]
+        assert collect_funds.snapshot_path(ds, target).exists()
+    persisted = pd.read_parquet(collect_funds.snapshot_path("open", target))
+    assert persisted["nav"].notna().mean() >= 0.9
+
+
+def test_collect_funds_target_date_cutoff_is_2300_hkt(root, monkeypatch):
+    cal = root / "data" / "ref" / "trade_calendar.csv"
+    cal.parent.mkdir(parents=True, exist_ok=True)
+    cal.write_text("trade_date\n2026-12-07\n2026-12-08\n2026-12-09\n2027-06-30\n", encoding="utf-8")
+
+    seen: list[dt.date] = []
+    monkeypatch.setattr("sys.argv", ["collect_funds"])
+    monkeypatch.setattr(collect_funds, "collect_snapshots",
+                        lambda t, f: (seen.append(t), {"etf": {"ok": True}, "open": {"ok": True}})[1])
+    monkeypatch.setattr(collect_funds, "refresh_reference", lambda t: {})
+    monkeypatch.setattr(collect_funds, "refresh_indexes", lambda: {})
+    monkeypatch.setattr(collect_funds, "update_history", lambda c: {})
+    monkeypatch.setattr(collect_funds, "write_latest", lambda t: None)
+    monkeypatch.setattr(collect_funds, "write_manifest", lambda: None)
+    monkeypatch.setattr(collect_funds, "update_status", lambda s, p: None)
+    monkeypatch.setattr(collect_funds, "log_run", lambda *a, **kw: None)
+
+    for h, m, expected in [
+        (16, 38, dt.date(2026, 12, 7)),
+        (19, 41, dt.date(2026, 12, 7)),
+        (22, 59, dt.date(2026, 12, 7)),
+        (23, 0, dt.date(2026, 12, 8)),
+    ]:
+        seen.clear()
+        monkeypatch.setattr(collect_funds, "now_hkt", lambda h=h, m=m: dt.datetime(2026, 12, 8, h, m, tzinfo=common.HKT))
+        monkeypatch.setattr(common, "now_hkt", lambda h=h, m=m: dt.datetime(2026, 12, 8, h, m, tzinfo=common.HKT))
+        assert collect_funds.main() == 0
+        assert seen == [expected], f"at 2026-12-08 {h:02d}:{m:02d} HKT expected {expected}, got {seen}"
+
+    # When calendar horizon < 30 days, main() attempts refresh_calendar() and survives errors gracefully.
+    cal.write_text("trade_date\n2026-12-07\n2026-12-08\n2026-12-31\n", encoding="utf-8")
+    calls = []
+    monkeypatch.setattr(collect_funds, "refresh_calendar", lambda: (calls.append(1), (_ for _ in ()).throw(RuntimeError("offline")))[0])
+    monkeypatch.setattr(collect_funds, "now_hkt", lambda: dt.datetime(2026, 12, 8, 23, 5, tzinfo=common.HKT))
+    monkeypatch.setattr(common, "now_hkt", lambda: dt.datetime(2026, 12, 8, 23, 5, tzinfo=common.HKT))
+    seen.clear()
+    assert collect_funds.main() == 0
+    assert calls == [1] and seen == [dt.date(2026, 12, 8)]

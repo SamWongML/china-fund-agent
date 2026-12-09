@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -q -r requirements.txt
+      - run: pip install -q --prefer-binary -r requirements.txt
       - id: run
         run: python -m cfa.collect_news || echo "failed=1" >> "$GITHUB_OUTPUT"
       - run: python -m cfa.news_prep
