@@ -3,31 +3,31 @@
     "files": 39,
     "first": "2026-10-15",
     "last": "2026-12-08",
-    "last_sha256": "90b4724a088a3e0f38b2d41e3d00c361175cf2290f95500ef73ff9bbc08cc119"
+    "last_sha256": "a9eb5d0637435ffb402a87cbbcb6979dd659c54cb57404597e8e3917cbe5fdc6"
   },
   "funds/exchange_rank": {
     "files": 39,
     "first": "2026-10-15",
     "last": "2026-12-08",
-    "last_sha256": "a637df6e9db5549e275051dbe38299591b16386f44616405d6dbdc989f9e2cef"
+    "last_sha256": "77ad35e8cb3a689dce292db451c5eb3c87ecdc99e1c8d676935e997df71facb3"
   },
   "funds/lof": {
     "files": 39,
     "first": "2026-10-15",
     "last": "2026-12-08",
-    "last_sha256": "f3c7202ad0158532a82d35b0e6008b5b6d667432a44e6304611fd7ab1b1b8ba8"
+    "last_sha256": "a8b34a481799500921734f254ff01c2100a18b990f981bfaf2bc1886cfc83447"
   },
   "funds/open": {
     "files": 39,
     "first": "2026-10-15",
     "last": "2026-12-08",
-    "last_sha256": "c0d89ed97fc722b4c8d23ff0eeadb373a82ac30dd163d2bdc01010e8720a27cc"
+    "last_sha256": "13bb3d44a84e724ad4757af9f94fbc7c7dd7088ac65faf1f1800e0e266090fff"
   },
   "funds/open_rank": {
     "files": 39,
     "first": "2026-10-15",
     "last": "2026-12-08",
-    "last_sha256": "81fe1933ff681bd80ae2338246bc6e2a6d907ed7ec0cdc429e7a330d7537dcd4"
+    "last_sha256": "f8375def7c58b7bb8a02ac40663ce07fc5a1a0a7c655d9ea3410edc8d16392e8"
   },
   "news": {
     "files": 61,
