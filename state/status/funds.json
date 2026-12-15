@@ -1,28 +1,41 @@
 {
-  "target_date": "2026-12-11",
-  "ok": true,
+  "target_date": "2026-12-14",
+  "ok": false,
   "detail": {
     "etf": {
       "ok": true,
-      "skipped": "exists"
+      "source": "sina",
+      "rows": 1749,
+      "problems": []
     },
     "lof": {
       "ok": true,
-      "skipped": "exists"
+      "source": "sina",
+      "rows": 359,
+      "problems": []
     },
     "open": {
-      "ok": true,
-      "skipped": "exists"
+      "ok": false,
+      "source": "eastmoney",
+      "problems": [
+        "nav mostly missing",
+        "data not yet updated for target date"
+      ]
     },
     "open_rank": {
       "ok": true,
-      "skipped": "exists"
+      "source": "eastmoney",
+      "rows": 20896,
+      "problems": []
     },
     "exchange_rank": {
-      "ok": true,
-      "skipped": "exists"
+      "ok": false,
+      "source": "eastmoney",
+      "problems": [
+        "data not yet updated for target date"
+      ]
     }
   },
   "last_ok_date": "2026-12-11",
-  "updated": "2026-12-12T20:30:29+08:00"
+  "updated": "2026-12-15T20:05:52+08:00"
 }
