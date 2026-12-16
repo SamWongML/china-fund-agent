@@ -1,4 +1,4 @@
-# Latest snapshot (target date 2026-12-15, built 2026-12-16 15:23 HKT)
+# Latest snapshot (target date 2026-12-15, built 2026-12-16 18:20 HKT)
 
 Returns use split- and dividend-adjusted close (ETF/LOF) or total-return NAV (open funds).
 
