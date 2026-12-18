@@ -247,3 +247,4 @@
 {"ts": "2026-12-17T17:46:41+08:00", "job": "collect_news", "ok": true, "ok_sources": 16, "added": 377, "merged": 22}
 {"ts": "2026-12-18T00:32:41+08:00", "job": "collect_news", "ok": true, "ok_sources": 16, "added": 394, "merged": 32}
 {"ts": "2026-12-18T05:10:36+08:00", "job": "collect_news", "ok": true, "ok_sources": 16, "added": 187, "merged": 28}
+{"ts": "2026-12-18T09:30:01+08:00", "job": "collect_news", "ok": true, "ok_sources": 16, "added": 303, "merged": 37}
