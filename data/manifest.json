@@ -1,33 +1,33 @@
 {
   "funds/etf": {
-    "files": 46,
+    "files": 47,
     "first": "2026-10-15",
-    "last": "2026-12-17",
-    "last_sha256": "25b9036c2a5f59ebad7e6dd9d437b27545d8f77027f508fe10c9dd0334112a59"
+    "last": "2026-12-18",
+    "last_sha256": "8d6f346551fcadefaaa8e4351856c539d3fa3b8f2e14d8dab5b6347697f1c40a"
   },
   "funds/exchange_rank": {
-    "files": 45,
+    "files": 46,
     "first": "2026-10-15",
-    "last": "2026-12-17",
-    "last_sha256": "ca2ef6758c65cdf3505191c6be07c568fcbe375d0b60a19749ff09ac3895170a"
+    "last": "2026-12-18",
+    "last_sha256": "d3b83b5ccdb89a70fb778469af93c2f14e3d76026304724645808042e67b9a5b"
   },
   "funds/lof": {
-    "files": 46,
+    "files": 47,
     "first": "2026-10-15",
-    "last": "2026-12-17",
-    "last_sha256": "5d61d356438fb7a78756bca3f1d8a1ea51c9651431917a4c65dde9bff25579f1"
+    "last": "2026-12-18",
+    "last_sha256": "1799fc4ac315e353368207bc7e51bbeefe90e7bbad8560a67400d739ced3f52b"
   },
   "funds/open": {
-    "files": 45,
-    "first": "2026-10-15",
-    "last": "2026-12-17",
-    "last_sha256": "fc2e583d87049610e4d6747f936c28c5e46bf3f1808a910550e23869ba5c0646"
-  },
-  "funds/open_rank": {
     "files": 46,
     "first": "2026-10-15",
-    "last": "2026-12-17",
-    "last_sha256": "288122343ae80fb5dd6e2d97a015ee63444b3f6836f25823a9788e4fd6e2b7bb"
+    "last": "2026-12-18",
+    "last_sha256": "32cb40e2c88d52502ef35e399a0c260d8c4680f627eb8009623a53f822e0f344"
+  },
+  "funds/open_rank": {
+    "files": 47,
+    "first": "2026-10-15",
+    "last": "2026-12-18",
+    "last_sha256": "00b175583d0974a8dc4066f570ef0ccf7073b938dfdf79f5ba3fa257c4a4b6aa"
   },
   "news": {
     "files": 70,
