@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-19T22:09:04+08:00",
+  "last_run": "2026-12-20T02:24:28+08:00",
   "ok": true,
   "sources": {
     "eastmoney_7x24": {
@@ -56,18 +56,18 @@
     },
     "gnews_reuters_business": {
       "ok": true,
-      "n": 100
+      "n": 99
     },
     "gnews_china_economy": {
       "ok": true,
-      "n": 46
+      "n": 41
     },
     "gnews_cn_regulators": {
       "ok": true,
-      "n": 25
+      "n": 22
     }
   },
-  "added": 180,
-  "merged": 42,
-  "updated": "2026-12-19T22:09:04+08:00"
+  "added": 131,
+  "merged": 15,
+  "updated": "2026-12-20T02:24:28+08:00"
 }
