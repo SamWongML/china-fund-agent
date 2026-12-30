@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-31T02:27:01+08:00",
+  "last_run": "2026-12-31T06:46:06+08:00",
   "ok": true,
   "sources": {
     "eastmoney_7x24": {
@@ -60,14 +60,14 @@
     },
     "gnews_china_economy": {
       "ok": true,
-      "n": 94
+      "n": 96
     },
     "gnews_cn_regulators": {
       "ok": true,
-      "n": 38
+      "n": 37
     }
   },
-  "added": 399,
+  "added": 173,
   "merged": 32,
-  "updated": "2026-12-31T02:27:01+08:00"
+  "updated": "2026-12-31T06:46:06+08:00"
 }
