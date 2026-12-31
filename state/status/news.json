@@ -1,5 +1,5 @@
 {
-  "last_run": "2026-12-31T10:41:10+08:00",
+  "last_run": "2026-12-31T18:51:57+08:00",
   "ok": true,
   "sources": {
     "eastmoney_7x24": {
@@ -23,8 +23,8 @@
       "n": 20
     },
     "fed_press": {
-      "ok": false,
-      "error": "404 Client Error: Not Found for url: https://www.federalreserve.gov/feeds/press_all.xml"
+      "ok": true,
+      "n": 20
     },
     "fed_speeches": {
       "ok": true,
@@ -64,10 +64,10 @@
     },
     "gnews_cn_regulators": {
       "ok": true,
-      "n": 41
+      "n": 39
     }
   },
-  "added": 302,
-  "merged": 41,
-  "updated": "2026-12-31T10:41:10+08:00"
+  "added": 384,
+  "merged": 28,
+  "updated": "2026-12-31T18:51:57+08:00"
 }
