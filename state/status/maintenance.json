@@ -1,8 +1,8 @@
 {
-  "calendar_days": 8797,
-  "calendar_horizon_days": 29,
-  "calendar_warning": true,
-  "data_size": "100M\tdata",
-  "git_objects": "count: 0; size: 0 bytes; in-pack: 694; packs: 1; size-pack: 73.23 MiB; prune-packable: 0; garbage: 0; size-garbage: 0 bytes",
-  "updated": "2026-12-02T03:35:24+08:00"
+  "calendar_days": 9040,
+  "calendar_horizon_days": 364,
+  "calendar_warning": false,
+  "data_size": "156M\tdata",
+  "git_objects": "count: 0; size: 0 bytes; in-pack: 920; packs: 1; size-pack: 114.60 MiB; prune-packable: 0; garbage: 0; size-garbage: 0 bytes",
+  "updated": "2027-01-01T17:56:22+08:00"
 }
