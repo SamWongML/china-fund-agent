@@ -312,3 +312,4 @@
 {"ts": "2027-01-02T06:41:15+08:00", "job": "collect_news", "ok": true, "ok_sources": 15, "added": 97, "merged": 19}
 {"ts": "2027-01-02T10:41:55+08:00", "job": "collect_news", "ok": true, "ok_sources": 15, "added": 191, "merged": 30}
 {"ts": "2027-01-02T18:20:08+08:00", "job": "collect_news", "ok": true, "ok_sources": 16, "added": 253, "merged": 38}
+{"ts": "2027-01-03T01:24:48+08:00", "job": "collect_news", "ok": true, "ok_sources": 16, "added": 226, "merged": 29}
